@@ -112,6 +112,124 @@ int main() {
         fprintf(fout, "не все элементы массива C кратны 5\n");
     }
 
+        if (flA == 1 && flB == 1 && flC == 1) {
+        fprintf(fout, "Все элементы кратны 5 в массивах A, B и C\n");
+        // A
+        if (imaxA > iminA) {
+            fprintf(fout, "A: индекс максимального (%i) больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+        }
+        else {
+            fprintf(fout, "A: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+        }
+        // B
+        if (imaxB > iminB) {
+            fprintf(fout, "B: индекс максимального (%i) больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+        }
+        else {
+            fprintf(fout, "B: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+        }
+        // C
+        if (imaxC > iminC) {
+            fprintf(fout, "C: индекс максимального (%i) больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+        }
+        else {
+            fprintf(fout, "C: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+        }
+    }
+    else {
+        if (flA == 1 && flB == 1) {
+            fprintf(fout, "Все элементы кратны 5 в массивах A и B\n");
+            if (imaxA > iminA) {
+                fprintf(fout, "A: индекс максимального (%i) больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+            }
+            else {
+                fprintf(fout, "A: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+            }
+            if (imaxB > iminB) {
+                fprintf(fout, "B: индекс максимального (%i) больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+            }
+            else {
+                fprintf(fout, "B: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+            }
+        }
+        else {
+            if (flA == 1 && flC == 1) {
+                fprintf(fout, "Все элементы кратны 5 в массивах A и C\n");
+                if (imaxA > iminA) {
+                    fprintf(fout, "A: индекс максимального (%i) больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+                }
+                else {
+                    fprintf(fout, "A: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+                }
+                if (imaxC > iminC) {
+                    fprintf(fout, "C: индекс максимального (%i) больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+                }
+                else {
+                    fprintf(fout, "C: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+                }
+            }
+            else {
+                if (flB == 1 && flC == 1) {
+                    fprintf(fout, "Все элементы кратны 5 в массивах B и C\n");
+                    if (imaxB > iminB) {
+                        fprintf(fout, "B: индекс максимального (%i) больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+                    }
+                    else {
+                        fprintf(fout, "B: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+                    }
+                    if (imaxC > iminC) {
+                        fprintf(fout, "C: индекс максимального (%i) больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+                    }
+                    else {
+                        fprintf(fout, "C: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+                    }
+                }
+                else {
+                    if (flA == 1) {
+                        fprintf(fout, "Все элементы кратны 5 только в массиве A\n");
+                        if (imaxA > iminA) {
+                            fprintf(fout, "A: индекс максимального (%i) больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+                        }
+                        else {
+                            fprintf(fout, "A: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxA + 1, iminA + 1);
+                        }
+                    }
+                    else {
+                        if (flB == 1) {
+                            fprintf(fout, "Все элементы кратны 5 только в массиве B\n");
+                            if (imaxB > iminB) {
+                                fprintf(fout, "B: индекс максимального (%i) больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+                            }
+                            else {
+                                fprintf(fout, "B: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxB + 1, iminB + 1);
+                            }
+                        }
+                        else {
+                            if (flC == 1) {
+                                fprintf(fout, "Все элементы кратны 5 только в массиве C\n");
+                                if (imaxC > iminC) {
+                                    fprintf(fout, "C: индекс максимального (%i) больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+                                }
+                                else {
+                                    fprintf(fout, "C: индекс максимального (%i) не больше индекса минимального (%i)\n", imaxC + 1, iminC + 1);
+                                }
+                            }
+                            else {
+                                fprintf(fout, "Условие не выполнено: ни в одном из массивов нет подходящих элементов\n");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    FreeVector(&A);
+    FreeVector(&B);
+    FreeVector(&C);
+    fclose(fout);
+    return 0;
+}
     FreeVector(&A);
     FreeVector(&B);
     FreeVector(&C);
