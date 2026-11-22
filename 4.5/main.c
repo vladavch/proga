@@ -228,10 +228,4 @@ int main() {
     FreeVector(&B);
     FreeVector(&C);
     fclose(fout);
-    return 0;
-}
-    FreeVector(&A);
-    FreeVector(&B);
-    FreeVector(&C);
-    fclose(fout);
 }
