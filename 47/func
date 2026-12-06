@@ -1,0 +1,75 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "47.h"
+
+void VvodMatrix(float ***a, int n, int m, FILE *fin){
+    *a = (float**)malloc(n * sizeof(float*));
+    for (int i = 0; i < n; i++) {
+        (*a)[i] = (float*)malloc(m * sizeof(float));
+        for (int j = 0; j < m; j++) {
+            fscanf(fin, "%f", &(*a)[i][j]);
+        }
+    }
+}
+
+void VivodMatrix(float **a, int n, int m, FILE *fout){
+    if (n == 0 || m == 0) {
+        fprintf(fout, "(пустая матрица)\n");
+        return;
+    }
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            fprintf(fout, "%7.2f ", a[i][j]);
+        }
+        fprintf(fout, "\n");
+    }
+}
+
+void VivodVector(float *x, int nx, FILE *fout){
+    for (int i = 0; i < nx; i++) {
+        fprintf(fout, "%7.2f ", x[i]);
+    }
+    fprintf(fout, "\n");
+}
+
+float* MinPoStrokam(float **a, int n, int m){
+    float *result = (float*)malloc(n * sizeof(float));
+    for (int i = 0; i < n; i++) {
+        float min = a[i][0];
+        for (int j = 1; j < m; j++) {
+            if (a[i][j] < min) {
+                min = a[i][j];
+            }
+        }
+        result[i] = min;
+    }
+    return result;
+}
+
+//защита
+int Zerkalna(float **a, int n, int m){
+    int fl=1;
+    if (n != m){
+        fl = 0;
+    }
+    for (int i=0; i<n && fl == 1; i++) {
+            for (int j=0; j<n && fl == 1; j++){
+                if (a[i][j] != a[n-1-j][n-1-i]){
+                    fl = 0;
+                }
+            }
+    }
+    return fl;
+}
+
+void FreeMatrix(float ***a, int n){
+        for (int i = 0; i < n; i++) {
+            free((*a)[i]);
+        }
+        free(*a);
+    }
+
+void FreeVector(float **x){
+        free(*x);
+    }
+
