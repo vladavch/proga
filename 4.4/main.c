@@ -79,9 +79,31 @@ if (countA == 0 && countB == 0 && countC == 0) {
         fprintf(fout, "Во всех массивах одинаковое количество\n");
     }
 
+//защита
+    float minA = MinVector(A, nA);
+    float minB = MinVector(B, nB);
+    float minC = MinVector(C, nC);
 
+    if (minA > minB && minA > minC) {
+        fprintf(fout, "Максимальный из минимальных элементов в массиве: A\n");
+    } else if (minB > minA && minB > minC) {
+        fprintf(fout, "Максимальный из минимальных элементов в массиве: B\n");
+    } else if (minC > minA && minC > minB) {
+        fprintf(fout, "Максимальный из минимальных элементов в массиве: C\n");
+    } else if (minA == minB && minA > minC) {
+        fprintf(fout, "Максимальный из минимальных элементов в массивах: A и B\n");
+    } else if (minA == minC && minA > minB) {
+        fprintf(fout, "Максимальный из минимальных элементов в массивах: A и C\n");
+    } else if (minB == minC && minB > minA) {
+        fprintf(fout, "Максимальный из минимальных элементов в массивах: B и C\n");
+    } else {
+        fprintf(fout, "Минимальные элементы во всех массивах одинаковы\n");
+    }
     FreeVector(&A);
     FreeVector(&B);
     FreeVector(&C);
     fclose(fout);
 }
+
+
+
