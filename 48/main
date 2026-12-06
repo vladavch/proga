@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+#include "48.h"
+
+int main() {
+    setlocale(LC_ALL,"Russian");
+    setlocale(LC_NUMERIC, "C");
+    FILE *fin, *fout;
+    fin = fopen("fin.txt", "r");
+    fout = fopen("fout.txt", "w");
+
+    int n, m;
+    do{
+        printf("Введите количество строк n: ");
+        scanf("%i", &n);
+    }while (n<1 || n>20);
+
+    do{
+        printf("Введите количество столбцов m: ");
+        scanf("%i", &m);
+    }while (m<1 || m>20);
+
+    float x;
+    printf("Введите число x: ");
+    scanf("%f", &x);
+
+    float **A;
+    VvodMatrix(&A, n, m, fin);
+    fclose(fin);
+
+    fprintf(fout, "Матрица A:\n");
+    VivodMatrixF(A, n, m, fout);
+
+    int i = NomStr(A, n, m, x);
+
+    if (i != -1) {
+        fprintf(fout, "Есть строка без элементов, меньших x.\n");
+        fprintf(fout, "Номер первой такой строки: %d\n", i + 1);
+    }
+    else {
+        fprintf(fout, "Таких строк нет: в каждой строке есть элемент, меньший x.\n");
+    }
+
+    FreeMatrix(&A, n);
+    fclose(fout);
+}
