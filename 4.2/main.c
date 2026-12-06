@@ -21,11 +21,21 @@ int main() {
     fclose(fin);
 
     B2(A, &B, n);
-
+//защита
     fout = fopen("fout.txt", "w");
     VivodMassiv(B, n, fout);
+    if (NalichiePlus(A, n)) {
+        int first = PervStolbec(A, n);
+        int col = MinKolvo(A, n, first);
+        fprintf(fout, "Столбец с минимальным количеством положительных: %3i\n", col + 1);
+    }
+    else {
+        fprintf(fout, "Подходящего столбца нет\n");
+    }
     fclose(fout);
 
     FreeMatrix(A, n);
     FreeMassiv(B);
 }
+
+
