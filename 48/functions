@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "48.h"
+
+ void VvodMatrix(float ***a, int n, int m, FILE *fin) {
+    *a = (float**)malloc(n * sizeof(float*));
+    for (int i = 0; i < n; i++) {
+        (*a)[i] = (float*)malloc(n * sizeof(float));
+         for (int j = 0; j < m; j++) {
+            fscanf(fin, "%f", &(*a)[i][j]);
+        }
+    }
+    return;
+}
+
+void VivodMatrixF(float **a, int n, int m, FILE *fout) {
+    fprintf(fout, "new A: ");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            fprintf(fout, "%5.2f ", a[i][j]);
+        }
+        fprintf(fout, "\n");
+    }
+}
+
+int NomStr(float **a, int n, int m, float x) {
+    int i = 0;
+    int fl = 0;
+    while (i < n && !fl) {
+        int j = 0;
+        fl = 1;
+        while (j < m && fl) {
+            if (a[i][j] < x) {
+                fl = 0;
+            }
+            else {
+                j++;
+            }
+        }
+        if (!fl) {
+            i++;
+        }
+    }
+    return fl ? i : -1;
+}
+
+void FreeMatrix(float ***a, int n) {
+    free(*a);
+}
+
