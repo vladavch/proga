@@ -18,7 +18,6 @@ void VivodVector(float *x, int nx, FILE *fout){
     }
 
 
-
 void MaxCount(int *count, int nx, float *x, float k) {
     *count = 0;
     for (int i = 0; i < nx; i++) {
@@ -26,6 +25,17 @@ void MaxCount(int *count, int nx, float *x, float k) {
             (*count)++;
         }
     }
+}
+
+//защита
+float MinVector(float *x, int nx) {
+    float m = x[0];
+    for (int i = 1; i < nx; i++) {
+        if (x[i] < m) {
+            m = x[i];
+        }
+    }
+    return m;
 }
 
 void FreeVector(float **x){
