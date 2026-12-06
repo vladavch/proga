@@ -47,3 +47,28 @@ void IndexMin(int *imin, int nx, int *x) {
 void FreeVector(int **x) {
     free(*x);
 }
+
+//защита 
+void LastEven(int *ilast, int nx, int *x) { //тут не должно быть двух действие в подпрограмме, для if сделать еще одну
+    int i = nx - 1;
+    while (i >= 0 && x[i] % 2 != 0) {
+        i--;
+    }
+    if (i < 0) {
+        *ilast = nx;
+    }
+    else {
+        *ilast = i;
+    }
+}
+
+void MaxKratnoBefore(int *imax, int nx, int *x, int k, int iend) {
+    *imax = nx;
+    for (int i = 0; i < iend; i++) {
+        if (x[i] % k == 0) {
+            if (*imax == nx || x[i] > x[*imax]) {
+                *imax = i;
+            }
+        }
+    }
+}
