@@ -51,3 +51,55 @@ void FreeMatrix(float **A, int n) {
 void FreeMassiv(float *B){
     free(B);
 }
+
+//защита
+int KolvoPlus(float **A, int n, int col) {
+    int count = 0;
+    for (int i = 0; i < n; i++) {
+        if (A[i][col] > 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+int NalichiePlus(float **A, int n) {
+    int fl = 0;
+    int j = 0;
+    while (j < n && !fl) {
+        if (KolvoPlus(A, n, j) > 0) {
+            fl = 1;
+        }
+        j++;
+    }
+    return fl;
+}
+
+int PervStolbec(float **A, int n) {
+    int i = 0;
+    int fl = 0;
+    while (i < n && !fl) {
+        if (KolvoPlus(A, n, i) > 0) {
+            fl = 1;
+        } else {
+            i++;
+        }
+    }
+    return i;
+}
+
+int MinKolvo(float **A, int n, int start) {
+    int res = start;
+    int minCount = KolvoPlus(A, n, start);
+    for (int j = n - 1; j >= start; j--) {
+        int c = KolvoPlus(A, n, j);
+        if (c > 0 && c <= minCount) {
+            minCount = c;
+            res = j;
+        }
+    }
+    return res;
+}
+
+
+
