@@ -1,0 +1,111 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+#include "47.h"
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    setlocale(LC_NUMERIC, "C");
+    FILE *finA, *finB, *finC, *fout;
+    finA = fopen("finA47.txt", "r");
+    finB = fopen("finB47.txt", "r");
+    finC = fopen("finC47.txt", "r");
+    fout = fopen("fout.txt", "w");
+
+    int nA, mA, nB, mB, nC, mC;
+    do {
+        printf("Введите количество строк nA: ");
+        scanf("%i", &nA);
+    } while (nA < 0 || nA > 20);
+    do {
+        printf("Введите количество столбцов mA: ");
+        scanf("%i", &mA);
+    } while (mA < 0 || mA > 20);
+
+    do {
+        printf("Введите количество строк nB: ");
+        scanf("%i", &nB);
+    } while (nB < 0 || nB > 20);
+    do {
+        printf("Введите количество столбцов mB: ");
+        scanf("%i", &mB);
+    } while (mB < 0 || mB > 20);
+
+    do {
+        printf("Введите количество строк nC: ");
+        scanf("%i", &nC);
+    } while (nC < 0 || nC > 20);
+    do {
+        printf("Введите количество столбцов mC: ");
+        scanf("%i", &mC);
+    } while (mC < 0 || mC > 20);
+
+    float **A, **B, **C;
+    VvodMatrix(&A, nA, mA, finA);
+    VvodMatrix(&B, nB, mB, finB);
+    VvodMatrix(&C, nC, mC, finC);
+
+    fclose(finA);
+    fclose(finB);
+    fclose(finC);
+
+    float *minA, *minB, *minC;
+
+    minA = MinPoStrokam(A, nA, mA);
+    minB = MinPoStrokam(B, nB, mB);
+    minC = MinPoStrokam(C, nC, mC);
+
+    fprintf(fout, "Введена матрица A (%i x %i)\n", nA, mA);
+    VivodMatrix(A, nA, mA, fout);
+    if (nA == 0) {
+        fprintf(fout, "Искомых элементов нет, новый массив пуст\n\n");
+    }
+    else {
+        fprintf(fout, "Минимумы по строкам матрицы A (всего %i):\n", nA);
+        VivodVector(minA, nA, fout);
+        fprintf(fout, "\n");
+    }
+
+    fprintf(fout, "Введена матрица B (%i x %i)\n", nB, mB);
+    VivodMatrix(B, nB, mB, fout);
+    if (nB == 0) {
+        fprintf(fout, "Искомых элементов нет, новый массив пуст\n\n");
+    }
+    else {
+        fprintf(fout, "Минимумы по строкам матрицы B (всего %i):\n", nB);
+        VivodVector(minB, nB, fout);
+        fprintf(fout, "\n");
+    }
+
+    fprintf(fout, "Введена матрица C (%i x %i)\n", nC, mC);
+    VivodMatrix(C, nC, mC, fout);
+    if (nC == 0) {
+        fprintf(fout, "Искомых элементов нет, новый массив пуст\n\n");
+    }
+    else {
+        fprintf(fout, "Минимумы по строкам матрицы C (всего %i):\n", nC);
+        VivodVector(minC, nC, fout);
+        fprintf(fout, "\n");
+    }
+
+   //защ
+   if (Zerkalna(A, nA, mA)){
+    fprintf(fout, "Матрица A зеркально относительно побочной\n");
+   }
+
+    if (Zerkalna(B, nB, mB)){
+    fprintf(fout, "Матрица B зеркально относительно побочной\n");
+   }
+
+    if (Zerkalna(C, nC, mC)){
+    fprintf(fout, "Матрица C зеркально относительно побочной\n");
+   }
+
+    FreeMatrix(&A, nA);
+    FreeMatrix(&B, nB);
+    FreeMatrix(&C, nC);
+    FreeVector(&minA);
+    FreeVector(&minB);
+    FreeVector(&minC);
+    fclose(fout);
+}
